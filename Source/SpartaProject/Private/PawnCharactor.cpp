@@ -91,7 +91,6 @@ void APawnCharactor::Move(const FInputActionValue& Value)
         // 2. 입력값과 방향을 곱해 '월드 기준 이동 벡터'를 만듭니다.
         FVector Direction = (Forward * MovementVector.X) + (Right * MovementVector.Y);
 
-        // 3. [수정] Local이 아닌 WorldOffset을 사용합니다!
         // 이미 Direction에 내 회전 정보가 들어있기 때문에 World로 밀어야 정확합니다.
         AddActorWorldOffset(Direction * MoveSpeed * DeltaTime, true);
     }
@@ -110,12 +109,11 @@ void APawnCharactor::Look(const FInputActionValue& Value)
         AddActorLocalRotation(FRotator(0.0f, NewYaw, 0.0f));
 
         // 2. 상하 회전 (Pitch): 카메라 지지대(SpringArm)만 회전시킵니다.
-        // 마우스를 올리면 위를 봐야 하므로 보통 마이너스(-)를 곱합니다.
         float NewPitch = -LookAxisVector.Y * RotationSpeed * DeltaTime;
 
         // 현재 SpringArm의 회전을 가져와서 Pitch만 더해줍니다.
         FRotator CurrentArmRotation = SpringArmComp->GetRelativeRotation();
-        CurrentArmRotation.Pitch = FMath::Clamp(CurrentArmRotation.Pitch + NewPitch, -60.0f, 60.0f); // 너무 꺾이지 않게 제한
+        CurrentArmRotation.Pitch = FMath::Clamp(CurrentArmRotation.Pitch + NewPitch, -60.0f, 60.0f); 
 
         SpringArmComp->SetRelativeRotation(FRotator(CurrentArmRotation.Pitch, 0.0f, 0.0f));
     }
